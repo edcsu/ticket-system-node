@@ -31,7 +31,7 @@ tickets. All agents should have access to the complete history.
 ### Ticket
 
 13. A ticket contains
-    - a unique identifier
+    - a unique identifier uuid
     - a subject
     - the status of the ticket (open; in progress; closed)
     - the identifier of the agent, if the status is "in progress"
