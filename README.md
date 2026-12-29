@@ -1,110 +1,128 @@
-# Aufgabenstellung
-Es soll ein einfaches Ticketsystem implementiert werden. Diese soll es Kunden ermöglichen,
-Tickets zu erstellt. Diese sollen dann durch eine Gruppe von Bearbeitern bearbeitet werden
-können. Dabei soll allen Bearbeitern der komplette Verlauf zugänglich sein.
+# Task Description
 
-# Anforderungen
+<!-- markdownlint-disable MD029 -- list numbers are requirement IDs -->
 
-## Allgemeines
-1. Die Anwendung muss nur einen Mandanten bzw. ein Projekt verwalten können.
-Mehrere Ticketsysteme auf dem selben Server sind nicht erforderlich.
-2. Die Anwendung soll unter Windows und Linux lauffähig sein.
-3. Es soll sowohl IE 11 als auch Firefox, Chrome und Edge in der jeweils aktuellen
-Version unterstützt werden. Diese Anforderung ist am einfachsten zu 
-erfüllen, indem Sie auf komplexe JavaScript/CSS "spielereien“ verzichten. ;-)
+A simple ticket system is to be implemented. It should allow customers to
+create tickets. A group of agents should then be able to work on these
+tickets. All agents should have access to the complete history.
 
-## Sicherheit
-7. Die Web-Seite soll nur per HTTPS erreichbar sein.
-8. Der Zugang für die Bearbeiter soll durch Benutzernamen und Passwort geschützt werden.
-10. Die Passwörter dürfen nicht im Klartext gespeichert werden. 
-11. Es soll ”salting“ eingesetzt werden.
-12. Alle Zugangsdaten sind in einer gemeinsamen Datei zu speichern.
+## Requirements
 
-## Ticket
-13. Ein Ticket enthält
-- eine eindeutige Kennung
-- einen Betreff
-- den Status des Tickets (offen; in Bearbeitung; geschlossen)
-- Kennung des Bearbeiters, wenn im Status ”in Bearbeitung“
-- Eine Reihe von Einträgen
-14. Ein Eintrag enthält
-- Datum der Erstellung
-- Entweder E-Mail des Kunden oder Name des Bearbeiters
-- Text des Eintrags
+### General
 
-## Ticketerstellung über eine Web-Seite 
-15. Über eine Web-Seite soll ein Ticket erstellt werden können.
-16. Die Erzeugung eines Tickets soll ohne eine Authentifizierung möglich sein.
-17. Erfasst werden sollen
-- E-Mail Adresse
-- Betreffzeile
-- der eigentliche Text des Tickets
+1. The application only needs to manage one tenant or one project.
+   Multiple ticket systems on the same server are not required.
+2. The application should run on Windows and Linux.
+3. IE 11 as well as the current versions of Firefox, Chrome and Edge should
+   be supported. The easiest way to meet this requirement is to
+   avoid fancy JavaScript/CSS "gimmicks". ;-)
 
-## E-Mail-Empfang über eine REST-API
-Später soll ein Dienst implementiert werden, welcher ein oder mehrere E-Mail Konten für die Ticketerstellung verwendet. Dieser soll ein E-Mail-Konto abfragen und alle eingehenden Nachrichten in das Ticketsystem einspeisen. Dieser E-Mail Abfrage-Dienst
-selbst ist nicht Bestandteil der Aufgabenstellung. 
+### Security
 
-18. Es soll eine Funktion geben, über welche ein externer Dienst Nachrichten
-abgeben kann.
-19. Die Funktion soll folgende Parameter haben:
-- E-Mail Absenderadresse
-- Betreffzeile
-- der eigentliche Text der Nachricht
-20. Beim Aufruf soll überprüft werden, ob sich die Nachricht auf ein bereits existierendes Ticket bezieht.
-21. Wenn ein Ticket gefunden wurde,
-- soll es diesem als neuer Eintrag hinzugefügt werden. 
-- und das Ticket hat den Status ”geschlossen“, soll es auf ”offen“ zurückgesetzt werden.
-22. Wurde kein bestehendes Ticket gefunden, soll ein neues Ticket aus der eingegangenen Nachricht erzeugt werden.
-23. Es soll ein einfaches Kommandozeilen-Tool geben, mit welchem Nachrichten
-an den Server übertragen werden können.
+7. The website should only be accessible via HTTPS.
+8. Access for agents should be protected by username and password.
 
-## E-Mail-Versand über eine REST-API 
-Später soll ein Dienst implementiert werden, welcher ein E-Mail-Konto für den
-Nachrichtenversand verwendet. Dieser soll beim Server zu versendende E-Mails
-abfragen, diese verschicken und danach das Verschicken bestätigen. Dieser E-Mail3 Versende-Dienst selbst ist nicht Bestandteil der Aufgabenstellung.
+<!-- keeps the original numbering: there is no requirement 9 -->
 
-24. Es soll eine Funktion geben, über welche alle E-Mails abgerufen werden 
-können, die noch zu verschicken sind.
-25. Es soll eine Funktion geben, über welche ein externer Dienst dem Server 
-mitteilen kann, welche der E-Mails er verschickt hat.
-26. E-Mail-Ping-Pong (Abwesenheitsassistent o.ä.) soll verhindert werden.
-27. Es soll ein einfaches Kommandozeilen-Tool geben, mit welchem zu versendende
-Nachrichten auf der Konsole ausgegeben werden.
+10. Passwords must not be stored in plain text.
+11. "Salting" should be used.
+12. All login credentials are to be stored in one shared file.
 
-## Bearbeitung der Tickets
-28. Die Bearbeitung der Tickets soll ausschließlich über eine Webseite erfolgen. 
-29. Bearbeiter sollen ein Ticket übernehmen können.
-30. Bearbeiter sollen alle Tickets einsehen können, welche noch kein Bearbeiter übernommen hat. 
-31. Bearbeiter sollen Tickets nach der Übernahme auch freigeben können, so das
-diese eine anderer Bearbeiter übernehmen kann. 
-32. Ein Bearbeiter soll ein Ticket einem anderen Bearbeiter zuteilen können.
-33. Kommentiert ein Bearbeiter ein Ticket, soll er wählen können, ob dieser Kommentar an den Kunden versendet wird, oder ob er nur für andere Bearbeiter sichtbar ist.
+### Ticket
 
-## Storage
-34. Die Tickets sollen zusammen mit dem kompletten Verlaufs einer Datei im
-Dateisystem gespeichert werden.
-35. Es sollen nicht alle Tickets in einer gemeinsamen Datei gespeichert werden.
-36. Es soll ein geeignetes Caching implementiert werden, d.h. es sollen nicht bei jedem Request alle Dateien neu eingelesen werden.
+13. A ticket contains
+    - a unique identifier
+    - a subject
+    - the status of the ticket (open; in progress; closed)
+    - the identifier of the agent, if the status is "in progress"
+    - a series of entries
+14. An entry contains
+    - the date of creation
+    - either the customer's email address or the agent's name
+    - the text of the entry
 
-## Konfiguration
-37. Die Konfiguration soll komplett über Startparameter erfolgen.
-38. Der Port muss sich über ein Flag festlegen lassen. 
-39. Hart kodierte absolute Pfade sind nicht erlaubt.
+### Ticket Creation via a Web Page
 
-## Betrieb
-40. Wird die Anwendung ohne Argumente gestartet, soll ein sinnvoller default gewählt werden.
-41. Nicht vorhandene aber benötigte Order sollen ggfls. angelegt werden.
-42. Die Anwendung soll zwar HTTPS und die entsprechenden erforderlichen Zertifikate unterstützen, es kann jedoch davon ausgegangen werden, dass geeignete Zertifikate gestellt werden. Für Ihre Tests können Sie ein 
-"self signed“ Zertifikat verwenden. Es ist nicht erforderlich zur Laufzeit Zertifikate zu erstellen o.ä.. Ebenso ist keine Let’s Encrypt Anbindung erforderlich.
+15. It should be possible to create a ticket via a web page.
+16. Creating a ticket should be possible without authentication.
+17. The following should be captured:
+    - email address
+    - subject line
+    - the actual text of the ticket
 
-# Optionale Anforderungen
+### Email Reception via a REST API
 
-## Urlaubsmodus
-43. Ein Bearbeiter kann sich in einem ”Urlaubsmodus“ befinden.
-44. Ist ein Bearbeiter in diesem Modus, kann ihm kein Ticket zugeteilt werden.
+A service is to be implemented later that uses one or more email accounts for ticket creation. It should poll an email account and feed all incoming messages into the ticket system. This email polling service
+itself is not part of this task.
 
-## Zusammenführen von Tickets 
-45. Es soll möglich sein zwei Tickets zu einem Ticket zu verschmelzen.
-46. Dabei sollen einem Ticket alle Einträge eines zweiten Tickets hinzugefügt werden.
-47. Das zweite Ticket soll danach gelöscht werden.
-48. Möglich soll dieser Vorgang nur sein, wenn beide Tickets den selben Bearbeiter haben.
+18. There should be a function through which an external service can
+    submit messages.
+19. The function should have the following parameters:
+    - sender email address
+    - subject line
+    - the actual text of the message
+20. When called, it should check whether the message relates to an already existing ticket.
+21. If a ticket is found,
+    - the message should be added to it as a new entry.
+    - and if the ticket has the status "closed", it should be reset to "open".
+22. If no existing ticket is found, a new ticket should be created from the received message.
+23. There should be a simple command line tool that can be used to send
+    messages to the server.
+
+### Email Sending via a REST API
+
+A service is to be implemented later that uses an email account for
+sending messages. It should request the emails to be sent from the server,
+send them and then confirm that they were sent. This email sending service itself is not part of this task.
+
+24. There should be a function through which all emails that still need
+    to be sent can be retrieved.
+25. There should be a function through which an external service can
+    tell the server which emails it has sent.
+26. Email ping-pong (out-of-office replies or similar) should be prevented.
+27. There should be a simple command line tool that prints the messages
+    to be sent to the console.
+
+### Working on Tickets
+
+28. Tickets should be worked on exclusively via a web page.
+29. Agents should be able to take over a ticket.
+30. Agents should be able to view all tickets that no agent has taken over yet.
+31. After taking over a ticket, agents should also be able to release it, so that
+    another agent can take it over.
+32. An agent should be able to assign a ticket to another agent.
+33. When an agent comments on a ticket, they should be able to choose whether the comment is sent to the customer or is only visible to other agents.
+
+### Storage
+
+34. Tickets, together with their complete history, should be stored in a file in the
+    file system.
+35. Not all tickets should be stored in one shared file.
+36. Suitable caching should be implemented, i.e. not all files should be read again on every request.
+
+### Configuration
+
+37. Configuration should be done entirely via startup parameters.
+38. It must be possible to set the port via a flag.
+39. Hard-coded absolute paths are not allowed.
+
+### Operation
+
+40. If the application is started without arguments, a sensible default should be chosen.
+41. Folders that are needed but do not exist should be created if necessary.
+42. The application should support HTTPS and the required certificates, but it can be assumed that suitable certificates will be provided. For your tests you can use a
+    "self-signed" certificate. It is not necessary to create certificates or the like at runtime. A Let's Encrypt integration is not required either.
+
+## Optional Requirements
+
+### Vacation Mode
+
+43. An agent can be in a "vacation mode".
+44. If an agent is in this mode, no ticket can be assigned to them.
+
+### Merging Tickets
+
+45. It should be possible to merge two tickets into one ticket.
+46. All entries of a second ticket should be added to one ticket.
+47. The second ticket should then be deleted.
+48. This should only be possible if both tickets have the same agent.
